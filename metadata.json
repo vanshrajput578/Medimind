@@ -1,0 +1,8 @@
+{
+  "name": "MediMate - AI Health Assistant & Doctor Appointments",
+  "description": "Smart healthcare assistant with multilingual Gemini AI triage, red-flag emergency detection, doctor appointment booking, and medicine reminders.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

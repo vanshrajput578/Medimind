@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Spacing & Layout Tokens */
+    --grid-unit: 8px;
+    --screen-padding: 16px;
+    --content-max-width: 480px;
+    --header-height: 56px;
+    --bottom-nav-height: 64px;
+
+    /* Radius Tokens */
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 9999px;
+
+    /* Apple-Style Liquid Glass Light Tokens */
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.52);
+    --glass-border: rgba(255, 255, 255, 0.65);
+    --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+    --glass-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+    --glass-blur: blur(24px) saturate(175%);
+  }
+
+  .dark {
+    /* Apple-Style Liquid Glass Dark Tokens */
+    --glass-bg: rgba(15, 23, 42, 0.65);
+    --glass-bg-subtle: rgba(15, 23, 42, 0.48);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.16);
+    --glass-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.45);
+    --glass-blur: blur(24px) saturate(175%);
+  }
+  
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Apple Liquid Glass Surface Classes */
+.glass-surface {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.glass-surface-subtle {
+  background-color: var(--glass-bg-subtle);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+/* Fallback when backdrop-filter is unsupported or user requests reduced transparency */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-surface {
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+  .dark .glass-surface {
+    background-color: rgba(15, 23, 42, 0.96);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface {
+    background-color: rgb(255, 255, 255);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .dark .glass-surface {
+    background-color: rgb(15, 23, 42);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Edge Fade Mask for Horizontal Chip Scroll Rows */
+.scroll-mask-edges {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    black 16px,
+    black calc(100% - 16px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    black 16px,
+    black calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+/* Skeleton Shimmer Animation */
+@keyframes shimmerWave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(148, 163, 184, 0.15);
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: shimmerWave 1.6s infinite ease-in-out;
+}
+
+.dark .skeleton-shimmer {
+  background-color: rgba(30, 41, 59, 0.5);
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
