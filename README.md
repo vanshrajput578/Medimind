@@ -6,6 +6,10 @@ MediMind is an AI healthcare triage chatbot with doctor appointment booking, bui
 
 **Live demo:** https://medimind-3.ai.studio
 
+## Screenshots
+
+![MediMind live homepage](https://image.thum.io/get/width/1200/https://medimind-3.ai.studio)
+
 ## Features
 
 - **Multilingual chat** — replies in the same language you write in: Hindi, English, or Hinglish
