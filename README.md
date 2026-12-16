@@ -4,6 +4,8 @@ MediMind is an AI healthcare triage chatbot with doctor appointment booking, bui
 
 > MediMind does not diagnose or prescribe. It offers possible common causes and supportive care guidance only. For emergencies, call **112** or **108** and reach the nearest hospital.
 
+**Live demo:** https://medimind-3.ai.studio
+
 ## Features
 
 - **Multilingual chat** — replies in the same language you write in: Hindi, English, or Hinglish
