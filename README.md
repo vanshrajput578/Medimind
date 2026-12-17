@@ -10,7 +10,27 @@ MediMind is an AI healthcare triage chatbot with doctor appointment booking, bui
 
 ## Screenshots
 
-![MediMind live homepage](https://image.thum.io/get/width/1200/https://medimind-3.ai.studio)
+### Home
+
+![MediMind home page](assets/screenshot-home.png)
+
+### AI Chat
+
+![MediMind AI Chat](assets/screenshot-ai-chat.png)
+
+### Doctors
+
+![MediMind doctors page](assets/screenshot-doctors.png)
+
+### Bookings
+
+![MediMind bookings page](assets/screenshot-bookings.png)
+
+### Profile
+
+![MediMind profile page](assets/screenshot-profile.png)
+
+
 
 ## Features
 
