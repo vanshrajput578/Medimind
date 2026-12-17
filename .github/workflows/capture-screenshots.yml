@@ -1,0 +1,50 @@
+name: Capture MediMind screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Playwright
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Capture live site pages
+        run: |
+          cat > /tmp/capture.py <<'PY'
+          from playwright.sync_api import sync_playwright
+          pages = [
+              ("AI Chat", "screenshot-ai-chat.png"),
+              ("Doctors", "screenshot-doctors.png"),
+              ("Bookings", "screenshot-bookings.png"),
+              ("Profile", "screenshot-profile.png"),
+          ]
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 1280, "height": 800})
+              page.goto("https://medimind-3.ai.studio", wait_until="domcontentloaded", timeout=60000)
+              page.wait_for_timeout(7000)
+              if page.get_by_text("Tap anywhere").count() > 0:
+                  page.mouse.click(640, 300)
+                  page.wait_for_timeout(2500)
+              page.screenshot(path="assets/screenshot-home.png")
+              for label, filename in pages:
+                  page.locator("button").filter(has_text=label).last.click()
+                  page.wait_for_timeout(2500)
+                  page.evaluate("window.scrollTo(0, 0)")
+                  page.wait_for_timeout(500)
+                  page.screenshot(path="assets/" + filename)
+              browser.close()
+          PY
+          python3 /tmp/capture.py
+          ls -lh assets
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/screenshot-*.png
+          git diff --cached --quiet || git commit -m "Add real MediMind screenshots to assets"
+          git push
