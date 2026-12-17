@@ -1,3 +1,5 @@
+![MediMind banner](assets/banner.svg)
+
 # MediMind — AI Healthcare Assistant
 
 MediMind is an AI healthcare triage chatbot with doctor appointment booking, built for Indian users. It understands **Hindi, English, and Hinglish** (Hindi in Roman script), gives safe symptom guidance, and raises emergency red-flag alerts when symptoms look serious.
